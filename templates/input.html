@@ -1,0 +1,154 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0 text-center">Patient Parameters Form</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form action="" method="post" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Age</label>
+                                <input class="form-control" type="number" name='age' value="{{ age }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Blood Pressure (bp)</label>
+                                <input class="form-control" type="number" name='bp' value="{{ bp }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Specific Gravity (sg)</label>
+                                <input class="form-control" type="text" name='sg' value="{{ sg }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Albumin (al)</label>
+                                <input class="form-control" type="number" name='al' value="{{ al }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Sugar (su)</label>
+                                <input class="form-control" type="number" name='su' value="{{ su }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">RBC (normal/abnormal)</label>
+                                <select class="form-select" name='rbc'>
+                                    <option value="normal" {% if rbc == 0 %}selected{% endif %}>Normal</option>
+                                    <option value="abnormal" {% if rbc == 1 %}selected{% endif %}>Abnormal</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Pushes (pc)</label>
+                                <select class="form-select" name='pc'>
+                                    <option value="normal" {% if pc == 0 %}selected{% endif %}>Normal</option>
+                                    <option value="abnormal" {% if pc == 1 %}selected{% endif %}>Abnormal</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">PCC (notpresent/present)</label>
+                                <select class="form-select" name='pcc'>
+                                    <option value="notpresent" {% if pcc == 0 %}selected{% endif %}>Not Present</option>
+                                    <option value="present" {% if pcc == 1 %}selected{% endif %}>Present</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Bence-Jones Protein (ba)</label>
+                                <select class="form-select" name='ba'>
+                                    <option value="notpresent" {% if ba == 0 %}selected{% endif %}>Not Present</option>
+                                    <option value="present" {% if ba == 1 %}selected{% endif %}>Present</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Blood Glucose Random (bgr)</label>
+                                <input class="form-control" type="number" name='bgr' value="{{ bgr }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Blood Urea (bu)</label>
+                                <input class="form-control" type="number" name='bu' value="{{ bu }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Serum Creatinine (sc)</label>
+                                <input class="form-control" type="number" name='sc' value="{{ sc }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Sodium (sod)</label>
+                                <input class="form-control" type="number" name='sod' value="{{ sod }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Potassium (pot)</label>
+                                <input class="form-control" type="number" name='pot' value="{{ pot }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">White Blood Cell (wc)</label>
+                                <input class="form-control" type="number" name='wc' value="{{ wc }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Red Blood Cell (rc)</label>
+                                <input class="form-control" type="number" name='rc' value="{{ rc }}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Hypertension (htn)</label>
+                                <select class="form-select" name='htn'>
+                                    <option value="no" {% if htn == 0 %}selected{% endif %}>No</option>
+                                    <option value="yes" {% if htn == 1 %}selected{% endif %}>Yes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Diabetes Mellitus (dm)</label>
+                                <select class="form-select" name='dm'>
+                                    <option value="no" {% if dm == 0 %}selected{% endif %}>No</option>
+                                    <option value="yes" {% if dm == 1 %}selected{% endif %}>Yes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">CAD (cad)</label>
+                                <select class="form-select" name='cad'>
+                                    <option value="no" {% if cad == 0 %}selected{% endif %}>No</option>
+                                    <option value="yes" {% if cad == 1 %}selected{% endif %}>Yes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Appetite (appet)</label>
+                                <select class="form-select" name='appet'>
+                                    <option value="poor" {% if appet == 0 %}selected{% endif %}>Poor</option>
+                                    <option value="good" {% if appet == 1 %}selected{% endif %}>Good</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Polakiuria (pe)</label>
+                                <select class="form-select" name='pe'>
+                                    <option value="no" {% if pe == 0 %}selected{% endif %}>No</option>
+                                    <option value="yes" {% if pe == 1 %}selected{% endif %}>Yes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Anemia (ane)</label>
+                                <select class="form-select" name='ane'>
+                                    <option value="no" {% if ane == 0 %}selected{% endif %}>No</option>
+                                    <option value="yes" {% if ane == 1 %}selected{% endif %}>Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary btn-lg px-5" name="prediction" type="submit" style="background-color: #008080; border-color: #008080;">Predict Result</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            {% if result %}
+            <div class="card mt-4 shadow-sm border-primary">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="h5 mb-0">Test Report</h3>
+                </div>
+                <div class="card-body text-center">
+                    <h2 class="display-6 {% if 'Detected' in result %}text-danger{% else %}text-success{% endif %}">
+                        {{ result }}
+                    </h2>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

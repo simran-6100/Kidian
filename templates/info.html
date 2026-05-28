@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="position-relative">
+                <img src="{{ url_for('static', filename='images/bgImage.jpg') }}" alt="Background" class="img-fluid rounded shadow-sm w-100">
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">What is Chronic Kidney Disease?</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">
+                        Longstanding disease of the kidneys leading to renal failure.
+                        The kidneys filter waste and excess fluid from the blood. As kidneys fail, waste builds up.
+                        Symptoms develop slowly and aren't specific to the disease. Some people have no symptoms at all and are diagnosed by a lab test.
+                        Medication helps manage symptoms. In later stages, filtering the blood with a machine (dialysis) or a transplant may be required.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">Symptoms</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">
+                        Requires a medical diagnosis. Symptoms develop slowly and aren't specific to the disease.
+                        <br><br>
+                        <strong>General:</strong> Fatigue, high blood pressure, loss of appetite, malaise, or water-electrolyte imbalance.
+                        <br><br>
+                        <strong>Common Findings:</strong> Kidney damage, abnormal heart rhythm, failure to thrive, fluid in the lungs, insufficient urine production, itching, kidney failure, severe unintentional weight loss, or swelling.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">Precautions</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">
+                        <strong>Low Protein Diet:</strong> High protein intake can be stressful for your kidneys, causing them to wear out faster. For people with kidney disease who are not on dialysis, a diet lower in protein is recommended. Many studies suggest that limiting the amount of protein and including more plant-based foods in the diet may help slow the loss of kidney function.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">Treatment</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">
+                        Treatment depends on the severity of the disease.
+                        Medication helps manage symptoms. In later stages, filtering the blood with a machine (dialysis) or a transplant may be required.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+ENV/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Application specific
+upload/
+mydata/
+static/images/test_image.jpg
+*.pid
+*.log
+
+# ML Models
+*.h5
+*.pkl
+
+# ML Models
+*.h5
+*.pkl

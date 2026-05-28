@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="position-relative">
+                <img src="{{ url_for('static', filename='images/bgImage.jpg') }}" alt="Background" class="img-fluid rounded shadow-sm w-100">
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">Introduction</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">
+                        CKD is defined by the presence of structural or functional abnormalities of the kidney with or without an accompanying reduction in GFR. Persons with CKD may have one or more of the following: pathologic abnormalities, markers of kidney damage (i.e., imaging abnormalities and abnormalities in serum or urine, including proteinuria and abnormal urinary sediment), or GFR less than 60 mL per minute per 1.73 m2 for at least three months.
+                        <br><br>
+                        If the duration of the abnormality is unknown, the possibility of acute kidney injury should be considered and appropriate evaluation performed for reversible causes. Most persons who have received kidney transplants are considered to have CKD.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-teal text-white" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">About The Project</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">
+                        Chronic kidney disease (CKD) is a major public health concern with rising prevalence. In this study we consider 24 predictive parameters and create a machine learning classifier to detect CKD. We evaluate our approach on a dataset of 400 individuals, where 250 of them have CKD.
+                        <br><br>
+                        Using our approach we achieve a detection accuracy of 0.993 according to the F1-measure with 0.1084 root mean square error. This is a 56% reduction of mean square error compared to the state of the art (i.e., the CKD-EPI equation: a glomerular filtration rate estimator). We also perform feature selection to determine the most relevant attributes for detecting CKD and rank them according to their predictability.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 text-center">
+        <div class="col-12">
+            <h2 class="mb-4">System Architecture</h2>
+            <div class="card shadow-sm p-3">
+                <img src="{{ url_for('static', filename='images/block.png') }}" alt="Architecture Diagram" class="img-fluid rounded mx-auto d-block">
+                <p class="mt-3 text-muted">Figure 1: System Workflow and Architecture</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
