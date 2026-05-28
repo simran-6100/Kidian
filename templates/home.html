@@ -1,53 +1,524 @@
-{% extends "layout.html" %}
-{% block content %}
-<div class="container">
-    <div class="row mb-5">
-        <div class="col-12">
-            <div class="position-relative">
-                <img src="{{ url_for('static', filename='images/bgImage.jpg') }}" alt="Background" class="img-fluid rounded shadow-sm w-100">
-            </div>
-        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NephroScan | Clinical CKD Diagnostics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clinical-navy: #0a192f;
+            --clinical-accent: #64ffda;
+            --clinical-white: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--clinical-white);
+            color: var(--clinical-navy);
+        }
+        .mono { font-family: 'Space Mono', monospace; }
+        .navy-bg { background-color: var(--clinical-navy); }
+        .accent-text { color: var(--clinical-accent); }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+
+        .tab-active {
+            border-bottom: 2px solid var(--clinical-navy);
+            color: var(--clinical-navy);
+            font-weight: 600;
+        }
+
+        .scan-line {
+            height: 2px;
+            background: var(--clinical-accent);
+            position: absolute;
+            width: 100%;
+            top: 0;
+            animation: scan 2s linear infinite;
+            box-shadow: 0 0 15px var(--clinical-accent);
+            z-index: 10;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .risk-gauge-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 47, 0.9);
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+    </style>
+</head>
+<body class="h-screen overflow-hidden flex">
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="w-16 h-16 border-4 border-t-transparent border-emerald-400 rounded-full animate-spin mb-4"></div>
+        <p class="mono text-lg animate-pulse">ANALYZING BIOMARKERS...</p>
     </div>
 
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-teal text-white" style="background-color: #008080;">
-                    <h3 class="h5 mb-0">Introduction</h3>
+    <!-- Sidebar -->
+    <aside class="w-64 navy-bg text-white flex flex-col justify-between h-full p-6">
+        <div>
+            <div class="flex items-center gap-2 mb-12">
+                <div class="w-8 h-8 bg-emerald-400 rounded-lg flex items-center justify-center">
+                    <span class="text-navy-900 font-bold text-xl">N</span>
                 </div>
-                <div class="card-body">
-                    <p class="card-text text-muted">
-                        CKD is defined by the presence of structural or functional abnormalities of the kidney with or without an accompanying reduction in GFR. Persons with CKD may have one or more of the following: pathologic abnormalities, markers of kidney damage (i.e., imaging abnormalities and abnormalities in serum or urine, including proteinuria and abnormal urinary sediment), or GFR less than 60 mL per minute per 1.73 m2 for at least three months.
-                        <br><br>
-                        If the duration of the abnormality is unknown, the possibility of acute kidney injury should be considered and appropriate evaluation performed for reversible causes. Most persons who have received kidney transplants are considered to have CKD.
-                    </p>
-                </div>
+                <h1 class="text-xl font-bold tracking-tight">NephroScan</h1>
             </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-teal text-white" style="background-color: #008080;">
-                    <h3 class="h5 mb-0">About The Project</h3>
-                </div>
-                <div class="card-body">
-                    <p class="card-text text-muted">
-                        Chronic kidney disease (CKD) is a major public health concern with rising prevalence. In this study we consider 24 predictive parameters and create a machine learning classifier to detect CKD. We evaluate our approach on a dataset of 400 individuals, where 250 of them have CKD.
-                        <br><br>
-                        Using our approach we achieve a detection accuracy of 0.993 according to the F1-measure with 0.1084 root mean square error. This is a 56% reduction of mean square error compared to the state of the art (i.e., the CKD-EPI equation: a glomerular filtration rate estimator). We also perform feature selection to determine the most relevant attributes for detecting CKD and rank them according to their predictability.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="row mt-5 text-center">
-        <div class="col-12">
-            <h2 class="mb-4">System Architecture</h2>
-            <div class="card shadow-sm p-3">
-                <img src="{{ url_for('static', filename='images/block.png') }}" alt="Architecture Diagram" class="img-fluid rounded mx-auto d-block">
-                <p class="mt-3 text-muted">Figure 1: System Workflow and Architecture</p>
+            <nav class="space-y-2">
+                <p class="text-xs uppercase text-slate-400 font-semibold mb-4">Workspace</p>
+                <a href="#" class="flex items-center gap-3 p-3 rounded-lg bg-slate-800 text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    Diagnostics
+                </a>
+                <a href="/info" class="flex items-center gap-3 p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h-1.5m2.5 10h-1v-4h-1m1-4h-1.5M4 16h-1v-4h-1m1-4h-1.5M4 10h-1v-4h-1m1-4h-1.5M20 16h-1v-4h-1m1-4h-1.5"></path></svg>
+                    CKD Guide
+                </a>
+            </nav>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl text-xs space-y-2">
+            <div class="flex justify-between">
+                <span class="text-slate-400">Patient ID:</span>
+                <span class="mono text-white">#CKD-2026-08</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-400">Practitioner:</span>
+                <span class="mono text-white">Dr. Simran</span>
             </div>
         </div>
-    </div>
-</div>
-{% endblock %}
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto relative">
+        <!-- Top Stats Bar -->
+        <header class="p-6 grid grid-cols-4 gap-6 border-b border-slate-200 bg-white sticky top-0 z-20">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500 font-semibold uppercase">Risk Score</p>
+                <p id="stat-risk" class="text-2xl font-bold mono text-slate-400">--%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500 font-semibold uppercase">Abnormal Markers</p>
+                <p id="stat-markers" class="text-2xl font-bold mono text-slate-400">0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500 font-semibold uppercase">Model Confidence</p>
+                <p id="stat-conf" class="text-2xl font-bold mono text-slate-400">--%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500 font-semibold uppercase">Est. CKD Stage</p>
+                <p id="stat-stage" class="text-2xl font-bold mono text-slate-400">N/A</p>
+            </div>
+        </header>
+
+        <div class="p-8 grid grid-cols-12 gap-8">
+            <!-- Input Section -->
+            <div class="col-span-7 space-y-8">
+                <!-- Clinical Form -->
+                <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                        <h2 class="font-bold text-lg">Clinical Biomarkers</h2>
+                        <div class="flex gap-2 text-xs font-semibold">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-slate-500">Vitals</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-slate-500">Blood</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-slate-500">Urine</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <!-- Tabbed Interface -->
+                        <div class="flex gap-6 mb-6 border-b border-slate-100">
+                            <button onclick="switchTab('vitals')" id="tab-vitals" class="pb-3 px-2 text-sm tab-active transition-all">Vitals & History</button>
+                            <button onclick="switchTab('blood')" id="tab-blood" class="pb-3 px-2 text-sm text-slate-400 hover:text-slate-600 transition-all">Blood Analysis</button>
+                            <button onclick="switchTab('urine')" id="tab-urine" class="pb-3 px-2 text-sm text-slate-400 hover:text-slate-600 transition-all">Urine Analysis</button>
+                        </div>
+
+                        <form id="clinicalForm" class="space-y-6">
+                            <!-- Vitals Tab -->
+                            <div id="pane-vitals" class="grid grid-cols-2 gap-4 transition-all">
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Age</label>
+                                    <input type="number" name="age" class="w-full p-3 rounded-xl border border-slate-200 mono focus:ring-2 focus:ring-navy-900 outline-none" placeholder="0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Blood Pressure (bp)</label>
+                                    <input type="number" name="bp" class="w-full p-3 rounded-xl border border-slate-200 mono focus:ring-2 focus:ring-navy-900 outline-none" placeholder="0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Hypertension</label>
+                                    <select name="htn" class="w-full p-3 rounded-xl border border-slate-200 mono focus:ring-2 focus:ring-navy-900 outline-none">
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Diabetes</label>
+                                    <select name="dm" class="w-full p-3 rounded-xl border border-slate-200 mono focus:ring-2 focus:ring-navy-900 outline-none">
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Coronary Artery Disease</label>
+                                    <select name="cad" class="w-full p-3 rounded-xl border border-slate-200 mono focus:ring-2 focus:ring-navy-900 outline-none">
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Appetite</label>
+                                    <select name="appet" class="w-full p-3 rounded-xl border border-slate-200 mono focus:ring-2 focus:ring-navy-900 outline-none">
+                                        <option value="good">Good</option>
+                                        <option value="poor">Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Blood Tab -->
+                            <div id="pane-blood" class="hidden grid grid-cols-2 gap-4 transition-all">
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Hemoglobin (hemo)</label>
+                                    <input type="number" step="0.1" name="hemo" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Albumin (al)</label>
+                                    <input type="number" step="0.1" name="al" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Blood Urea (bu)</label>
+                                    <input type="number" step="0.1" name="bu" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Serum Creatinine (sc)</label>
+                                    <input type="number" step="0.1" name="sc" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Potassium (pot)</label>
+                                    <input type="number" step="0.1" name="pot" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">White Blood Cell (wc)</label>
+                                    <input type="number" step="0.1" name="wc" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Red Blood Cell (rc)</label>
+                                    <input type="number" step="0.1" name="rc" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Bgr</label>
+                                    <input type="number" step="0.1" name="bgr" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                            </div>
+
+                            <!-- Urine Tab -->
+                            <div id="pane-urine" class="hidden grid grid-cols-2 gap-4 transition-all">
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Specific Gravity (sg)</label>
+                                    <input type="number" step="0.1" name="sg" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Sugar (su)</label>
+                                    <input type="number" step="0.1" name="su" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">RBC</label>
+                                    <select name="rbc" class="w-full p-3 rounded-xl border border-slate-200 mono">
+                                        <option value="normal">Normal</option>
+                                        <option value="abnormal">Abnormal</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Proteinuria (pc)</label>
+                                    <select name="pc" class="w-full p-3 rounded-xl border border-slate-200 mono">
+                                        <option value="normal">Normal</option>
+                                        <option value="abnormal">Abnormal</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Casts (pcc)</label>
+                                    <select name="pcc" class="w-full p-3 rounded-xl border border-slate-200 mono">
+                                        <option value="notpresent">Not Present</option>
+                                        <option value="present">Present</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Bacteria (ba)</label>
+                                    <select name="ba" class="w-full p-3 rounded-xl border border-slate-200 mono">
+                                        <option value="notpresent">Not Present</option>
+                                        <option value="present">Present</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-semibold text-slate-500">Sod</label>
+                                    <input type="number" step="0.1" name="sod" class="w-full p-3 rounded-xl border border-slate-200 mono" placeholder="0.0">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
+                        <button onclick="runClinicalAnalysis()" class="px-8 py-3 navy-bg text-white rounded-xl font-bold hover:bg-slate-800 transition-all flex items-center gap-2">
+                            <span>Run Clinical Analysis</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Image Analysis Panel -->
+                <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100">
+                        <h2 class="font-bold text-lg">Kidney Scan Analysis</h2>
+                    </div>
+                    <div class="p-6 grid grid-cols-2 gap-8">
+                        <div class="relative group cursor-pointer border-2 border-dashed border-slate-200 rounded-2xl h-64 flex flex-col items-center justify-center overflow-hidden bg-slate-50 hover:border-emerald-400 transition-all" onclick="document.getElementById('imageInput').click()">
+                            <div id="scanLine" class="scan-line hidden"></div>
+                            <img id="scanPreview" src="static/images/block.png" class="absolute inset-0 w-full h-full object-cover opacity-30" alt="Preview">
+                            <div class="relative z-20 text-center p-4">
+                                <svg class="w-10 h-10 text-slate-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-2-2l1.586-1.586a2 2 0 012.828 0L12 14"></path></svg>
+                                <p class="text-sm font-semibold text-slate-500">Upload Ultrasound Image</p>
+                                <p class="text-xs text-slate-400">JPG, PNG (Max 5MB)</p>
+                            </div>
+                            <input type="file" id="imageInput" class="hidden" accept="image/*" onchange="handleImageUpload(this)">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <div id="imageResult" class="hidden p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center transition-all">
+                                <p class="text-xs font-semibold text-slate-500 uppercase mb-2">Scan Result</p>
+                                <p id="imagePrediction" class="text-xl font-bold mono mb-4">--</p>
+                                <img id="uploadedImage" src="" class="w-full h-32 object-cover rounded-lg shadow-sm">
+                            </div>
+                            <div id="imagePlaceholder" class="text-center p-6 h-full flex flex-col justify-center italic text-slate-400 text-sm">
+                                Upload a scan to initialize AI analysis...
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Output Section -->
+            <div class="col-span-5 space-y-8">
+                <!-- Risk Gauge Card -->
+                <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 flex flex-col items-center text-center">
+                    <h2 class="font-bold text-lg mb-8 self-start">Diagnostic Conclusion</h2>
+                    <div class="risk-gauge-container mb-6">
+                        <canvas id="riskChart"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="gaugeValue" class="text-4xl font-bold mono">0%</span>
+                            <span class="text-xs font-bold text-slate-400 uppercase">Risk</span>
+                        </div>
+                    </div>
+                    <div id="finalResult" class="p-4 rounded-2xl bg-slate-100 text-slate-500 font-bold mono text-lg w-full transition-all">
+                        Awaiting Data...
+                    </div>
+                </section>
+
+                <!-- Feature Importance -->
+                <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+                    <h2 class="font-bold text-lg mb-6">Critical Biomarkers</h2>
+                    <div id="featureChartContainer" class="h-64">
+                        <canvas id="featureChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Educational Guides -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-100 flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h-1.5m2.5 10h-1v-4h-1m1-4h-1.5M4 16h-1v-4h-1m1-4h-1.5M4 10h-1v-4h-1m1-4h-1.5M20 16h-1v-4h-1m1-4h-1.5"></path></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-emerald-900 text-sm">Early Detection Rationale</p>
+                            <p class="text-xs text-emerald-700 mt-1">CKD is often asymptomatic in early stages. Multimodal analysis of blood and urine markers provides the highest accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // State Management
+        let riskChart, featureChart;
+
+        function switchTab(tab) {
+            ['vitals', 'blood', 'urine'].forEach(t => {
+                document.getElementById('pane-' + t).classList.add('hidden');
+                document.getElementById('tab-' + t).classList.remove('tab-active');
+                document.getElementById('tab-' + t).classList.add('text-slate-400');
+            });
+            document.getElementById('pane-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).classList.add('tab-active');
+            document.getElementById('tab-' + tab).classList.remove('text-slate-400');
+        }
+
+        async function runClinicalAnalysis() {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = 'flex';
+
+            const form = document.getElementById('clinicalForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/api/predict/clinical', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (result.error) throw new Error(result.error);
+
+                updateUI(result);
+            } catch (err) {
+                alert('Analysis Error: ' + err.message);
+            } finally {
+                overlay.style.display = 'none';
+            }
+        }
+
+        function updateUI(result) {
+            // Update Stats Bar
+            document.getElementById('stat-risk').innerText = result.probability + '%';
+            document.getElementById('stat-risk').classList.remove('text-slate-400');
+            document.getElementById('stat-risk').classList.add('text-navy-900');
+
+            document.getElementById('stat-conf').innerText = (100 - Math.abs(50 - result.probability)).toFixed(0) + '%';
+            document.getElementById('stat-stage').innerText = result.class === 1 ? 'Stage 3+' : 'Stage 1';
+
+            // Update Gauge
+            document.getElementById('gaugeValue').innerText = result.probability + '%';
+            const finalResult = document.getElementById('finalResult');
+            finalResult.innerText = result.prediction;
+            const finalResultL = result.class === 1
+                ? 'bg-red-100 text-red-600 border border-red-200'
+                : 'bg-emerald-100 text-emerald-600 border border-emerald-200';
+            finalResult.className = `p-4 rounded-2xl font-bold mono text-lg w-full transition-all ${finalResultL}`;
+
+            updateRiskChart(result.probability);
+            updateFeatureChart(result.feature_importance);
+        }
+
+        function updateRiskChart(value) {
+            const ctx = document.getElementById('riskChart').getContext('2d');
+            if (riskChart) riskChart.destroy();
+
+            riskChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [value, 100 - value],
+                        backgroundColor: [value > 50 ? '#ef4444' : '#10b981', '#e2e8f0'],
+                        borderWidth: 0,
+                        circumference: 180,
+                        rotation: 270,
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    cutout: '80%',
+                    plugins: { tooltip: { enabled: false }, legend: { display: false } },
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        function updateFeatureChart(importances) {
+            const ctx = document.getElementById('featureChart').getContext('2d');
+            if (featureChart) featureChart.destroy();
+
+            const labels = importances.map(i => i.name);
+            const values = importances.map(i => i.importance);
+
+            featureChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Feature Contribution',
+                        data: values,
+                        backgroundColor: '#0a192f',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { ticks: { font: { family: 'Space Mono' } } }
+                    },
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        async function handleImageUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const scanLine = document.getElementById('scanLine');
+            const preview = document.getElementById('scanPreview');
+
+            // Visual feedback
+            preview.src = URL.createObjectURL(file);
+            scanLine.classList.remove('hidden');
+            document.getElementById('imagePlaceholder').classList.add('hidden');
+
+            const formData = new FormData();
+            formData.append('photo', file);
+
+            try {
+                const response = await fetch('/api/predict/image', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (result.error) throw new Error(result.error);
+
+                document.getElementById('imageResult').classList.remove('hidden');
+                document.getElementById('imagePrediction').innerText = result.prediction;
+                document.getElementById('uploadedImage').src = result.image_url;
+
+                if (result.prediction.includes('Abnormal')) {
+                    document.getElementById('imagePrediction').className = 'text-xl font-bold mono mb-4 text-red-600';
+                } else {
+                    document.getElementById('imagePrediction').className = 'text-xl font-bold mono mb-4 text-emerald-600';
+                }
+
+            } catch (err) {
+                alert('Image Analysis Error: ' + err.message);
+            } finally {
+                scanLine.classList.add('hidden');
+            }
+        }
+
+        // Initialize
+        window.onload = () => {
+            updateRiskChart(0);
+            updateFeatureChart([]);
+        };
+    </script>
+</body
+>
