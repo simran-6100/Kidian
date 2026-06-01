@@ -39,6 +39,14 @@ def input_page():
 def image_page():
     return render_template('image.html')
 
+def safe_float(val, default=0.0):
+    if val is None or val == '':
+        return default
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return default
+
 # API: Clinical Prediction
 @app.route('/api/predict/clinical', methods=['POST'])
 def predict_clinical():
@@ -52,19 +60,19 @@ def predict_clinical():
         # Extract features in the specific order the model expects
         # mapping logic for categorical values
         try:
-            age = float(data.get('age', 0))
-            bp = float(data.get('bp', 0))
-            al = float(data.get('al', 0))
-            su = float(data.get('su', 0))
+            age = safe_float(data.get('age'), 0)
+            bp = safe_float(data.get('bp'), 0)
+            al = safe_float(data.get('al'), 0)
+            su = safe_float(data.get('su'), 0)
             rbc = 0 if data.get('rbc') == 'normal' else 1
             pc = 0 if data.get('pc') == 'normal' else 1
             pcc = 0 if data.get('pcc') == 'notpresent' else 1
             ba = 0 if data.get('ba') == 'notpresent' else 1
-            bgr = float(data.get('bgr', 0))
-            bu = float(data.get('bu', 0))
-            sc = float(data.get('sc', 0))
-            pot = float(data.get('pot', 0))
-            wc = float(data.get('wc', 0))
+            bgr = safe_float(data.get('bgr'), 0)
+            bu = safe_float(data.get('bu'), 0)
+            sc = safe_float(data.get('sc'), 0)
+            pot = safe_float(data.get('pot'), 0)
+            wc = safe_float(data.get('wc'), 0)
             htn = 0 if data.get('htn') == 'no' else 1
             dm = 0 if data.get('dm') == 'no' else 1
             cad = 0 if data.get('cad') == 'no' else 1
