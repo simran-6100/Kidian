@@ -38,11 +38,38 @@ This project implements a machine learning system for the early detection of Chr
 
 ## 💻 Usage
 
+### Running the Application
+The models are **pre-trained and provided** in the repository (`keras_model.h5` and `kidney.pkl`), so you **do not need to train them** before running the application.
+
 To launch the diagnostic web application:
 ```bash
 python mySite.py
 ```
-Once started, navigate to the URL provided in the terminal (usually `http://127.0.0.1:5000`) to access the interface.
+Once started, navigate to the URL provided in the terminal (usually `http://127.0.0.1:5001`) to access the interface.
+
+### Retraining the Model
+If you wish to update the models with new data or change hyperparameters, you can run the training script:
+```bash
+python ckd_Training.py
+```
+This will regenerate the `.h5` and `.pkl` model files.
+
+## 🚢 Deployment
+
+Since this project is a **Flask application** with a Python backend, it cannot be deployed on static hosting services like GitHub Pages. You will need a platform that supports a Python runtime.
+
+### Recommended Platforms:
+- **Render** (Free tier available, easy deployment from GitHub)
+- **Railway** (Excellent developer experience, pay-as-you-go)
+- **PythonAnywhere** (Dedicated Python hosting, very stable for Flask/Django)
+- **Heroku** (Industry standard, though mostly paid now)
+
+### Build Process:
+To create a "build" for these platforms, you typically only need to ensure:
+1. `requirements.txt` is up-to-date.
+2. A `Procfile` is added (for Heroku/Render) specifying the start command:
+   `web: gunicorn mySite:app`
+3. The model files (`.h5`, `.pkl`) are committed to the repository.
 
 ## 📊 Dataset
 The project uses a combination of clinical data and image datasets categorized into 'Normal' and 'Abnormal' to train a robust detection system.

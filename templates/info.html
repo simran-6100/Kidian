@@ -1,71 +1,163 @@
-{% extends "layout.html" %}
-{% block content %}
-<div class="container">
-    <div class="row mb-5">
-        <div class="col-12">
-            <div class="position-relative">
-                <img src="{{ url_for('static', filename='images/bgImage.jpg') }}" alt="Background" class="img-fluid rounded shadow-sm w-100">
-            </div>
-        </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NephroScan | CKD Educational Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clinical-navy: #0a192f;
+            --clinical-accent: #64ffda;
+            --clinical-white: #f8faf idea-slate-50;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--clinical-navy);
+        }
+        .mono { font-family: 'Space Mono', monospace; }
+        .navy-bg { background-color: var(--clinical-navy); }
+        .accent-text { color: var(--clinical-accent); }
 
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-teal text-white" style="background-color: #008080;">
-                    <h3 class="h5 mb-0">What is Chronic Kidney Disease?</h3>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
+    </style>
+</head>
+<body class="h-screen overflow-hidden flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 navy-bg text-white flex flex-col justify-between h-full p-6">
+        <div>
+            <div class="flex items-center gap-2 mb-12">
+                <div class="w-8 h-8 bg-emerald-400 rounded-lg flex items-center justify-center">
+                    <span class="text-navy-900 font-bold text-xl">N</span>
                 </div>
-                <div class="card-body">
-                    <p class="card-text text-muted">
-                        Longstanding disease of the kidneys leading to renal failure.
-                        The kidneys filter waste and excess fluid from the blood. As kidneys fail, waste builds up.
+                <h1 class="text-xl font-bold tracking-tight">NephroScan</h1>
+            </div>
+
+            <nav class="space-y-2">
+                <p class="text-xs uppercase text-slate-400 font-semibold mb-4">Workspace</p>
+                <a href="/" class="flex items-center gap-3 p-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    Diagnostics
+                </a>
+                <a href="/info" class="flex items-center gap-3 p-3 rounded-lg bg-slate-800 text-white transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h-1.5m2.5 10h-1v-4h-1m1-4h-1.5M4 16h-1v-4h-1m1-4h-1.5M4 10h-1v-4h-1m1-4h-1.5M20 16h-1v-4h-1m1-4h-1.5"></path></svg>
+                    CKD Guide
+                </a>
+            </nav>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl text-xs space-y-2">
+            <div class="flex justify-between">
+                <span class="text-slate-400">Session ID:</span>
+                <span class="mono text-white">#GUIDE-2026</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-400">Reference:</span>
+                <span class="mono text-white">Clinical Ed.</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto relative">
+        <!-- Header -->
+        <header class="p-8 bg-white border-b border-slate-200 sticky top-0 z-20">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-navy-900">Chronic Kidney Disease Guide</h1>
+                    <p class="text-slate-500 text-sm mt-1">Clinical reference and patient education materials</p>
+                </div>
+                <div class="px-4 py-2 bg-emerald-50 text-emerald-600 rounded-full text-xs font-bold border border-emerald-100">
+ la Verified Medical Content
+                </div>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-8">
+            <!-- Hero Section -->
+            <section class="relative rounded-3xl overflow-hidden h-64 shadow-lg group">
+                <img src="static/images/bgImage.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Kidney Image">
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/60 to-transparent p-12 flex flex-col justify-center">
+                    <h2 class="text-white text-4xl font-bold mb-4">Understanding CKD</h2>
+                    <p class="text-slate-200 max-w-xl text-lg font-light">
+                        Chronic Kidney Disease is a gradual loss of kidney function. Early identification through biomarker analysis is critical to prevent total renal failure.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Knowledge Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- What is CKD -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-6 group-hover:bg-navy-900 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h-1.5m2.5 10h-1v-4h-1m1-4h-1.5M4 16h-1v-4h-1m1-4h-1.5M4 10h-1v-4h-1m1-4h-1.5M20 16h-1v-4h-1m1-4h-1.5"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">What is Chronic Kidney Disease?</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
+                        Longstanding disease of the kidneys leading to renal failure. The kidneys filter waste and excess fluid from the blood. As kidneys fail, waste builds up.
+                        <br><br>
                         Symptoms develop slowly and aren't specific to the disease. Some people have no symptoms at all and are diagnosed by a lab test.
-                        Medication helps manage symptoms. In later stages, filtering the blood with a machine (dialysis) or a transplant may be required.
                     </p>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-teal text-white" style="background-color: #008080;">
-                    <h3 class="h5 mb-0">Symptoms</h3>
+
+                <!-- Symptoms -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-6 group-hover:bg-navy-900 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Clinical Symptoms</h3>
+                    <div class="space-y-4">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <p class="text-xs font-bold text-slate-400 uppercase mb-1">General Indicators</p>
+                            <p class="text-sm text-slate-600 italic">Fatigue, high blood pressure, loss of appetite, malaise, or water-electrolyte imbalance.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                            <p class="text-xs font-bold text-slate-400 uppercase mb-1">Common Findings</p>
+                            <p class="text-sm text-slate-600 italic">Kidney damage, abnormal heart rhythm, failure to thrive, fluid in the lungs, insufficient urine production, itching, kidney failure, severe unintentional weight loss, or swelling.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <p class="card-text text-muted">
-                        Requires a medical diagnosis. Symptoms develop slowly and aren't specific to the disease.
-                        <br><br>
-                        <strong>General:</strong> Fatigue, high blood pressure, loss of appetite, malaise, or water-electrolyte imbalance.
-                        <br><br>
-                        <strong>Common Findings:</strong> Kidney damage, abnormal heart rhythm, failure to thrive, fluid in the lungs, insufficient urine production, itching, kidney failure, severe unintentional weight loss, or swelling.
-                    </p>
+
+                <!-- Precautions -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-6 group-hover:bg-navy-900 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0-6L3 9m9 0l9 0m-9 4h12"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Clinical Precautions</h3>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                        <p class="text-sm font-bold text-emerald-900 mb-2">Low Protein Diet</p>
+                        <p class="text-xs text-emerald-700 leading-relaxed">
+                            High protein intake can be stressful for kidneys, causing them to wear out faster. For people with kidney disease who are not on dialysis, a diet lower in protein is recommended. Many studies suggest that limiting protein and including more plant-based foods may help slow function loss.
+                        </p>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-teal text-white" style="background-color: #008080;">
-                    <h3 class="h5 mb-0">Precautions</h3>
-                </div>
-                <div class="card-body">
-                    <p class="card-text text-muted">
-                        <strong>Low Protein Diet:</strong> High protein intake can be stressful for your kidneys, causing them to wear out faster. For people with kidney disease who are not on dialysis, a diet lower in protein is recommended. Many studies suggest that limiting the amount of protein and including more plant-based foods in the diet may help slow the loss of kidney function.
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card h-100 shadow-sm">
-                <div class="card-header bg-teal text-white" style="background-color: #008080;">
-                    <h3 class="h5 mb-0">Treatment</h3>
-                </div>
-                <div class="card-body">
-                    <p class="card-text text-muted">
+
+                <!-- Treatment -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-6 group-hover:bg-navy-900 group-hover:text-white transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.16a4 4 0 01-4.582 0l-.318-.16a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547V18a2 2 0 002 2h11a2 2 0 002-2v-2.572z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Treatment Protocols</h3>
+                    <p class="text-slate-600 leading-relaxed text-sm">
                         Treatment depends on the severity of the disease.
+                        <br><br>
                         Medication helps manage symptoms. In later stages, filtering the blood with a machine (dialysis) or a transplant may be required.
                     </p>
                 </div>
             </div>
+
+            <!-- Footer Note -->
+            <div class="p-6 rounded-2xl bg-slate-100 border border-slate-200 flex items-center gap-4 text-slate-500">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h-1.5m2.5 10h-1v-4h-1m1-4h-1.5M4 16h-1v-4h-1m1-4h-1.5M4 10h-1v-4h-1m1-4h-1.5M20 16h-1v-4h-1m1-4h-1.5"></path></svg>
+                <p class="text-xs italic">Disclaimer: This guide is for educational purposes and diagnostic support. It should not replace professional medical advice from a certified nephrologist.</p>
+            </div>
         </div>
-    </div>
-</div>
-{% endblock %}
+    </main>
+</body>
+</html>

@@ -27,9 +27,5 @@ static/images/test_image.jpg
 *.log
 
 # ML Models
-*.h5
-*.pkl
-
-# ML Models
-*.h5
-*.pkl
+# *.h5
+# *.pkl
