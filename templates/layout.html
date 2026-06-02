@@ -41,10 +41,17 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="input">Check Parameters</a></li>
-                    <li class="nav-item"><a class="nav-link" href="image">UltraSound Diagnosis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="info">About Project</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('input_page') }}">Check Parameters</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('image_page') }}">UltraSound Diagnosis</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('reports') }}">My Reports</a></li>
+                        <li class="nav-item"><a class="nav-link text-warning" href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Register</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('info') }}">About Project</a></li>
                 </ul>
             </div>
         </div>

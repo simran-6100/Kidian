@@ -1,40 +1,108 @@
 {% extends "layout.html" %}
 {% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-teal text-white d-flex justify-content-between align-items-center" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">UltraSound Analysis</h3>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <div class="mb-4">
+                        <img id="imagePreview" src="static/images/test_image.jpg" alt="UltraSound Preview" class="img-fluid rounded shadow-sm" style="max-width: 300px; border: 2px solid #ddd;">
+                    </div>
 
-<div class="w3-card-4 w3-margin">
+                    <form id="imageForm">
+                        <div class="mb-3">
+                            <input class="form-control" type="file" id="photo" name="photo" accept="image/*" required>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary btn-lg px-5" id="uploadBtn" type="button" style="background-color: #008080; border-color: #008080;">Upload & Predict</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
-    <header class="w3-container w3-blue">
-      <h1>Upload UltraSound</h1>
-    </header>
-    <img src="static/images/test_image.jpg" alt="Alps" style="width:50%">
-    <br>
-    <form class="w3-container w3-margin" action="" method="post" enctype="multipart/form-data">
-        <input class="w3-btn w3-blue-grey" type="file" name="photo" accept="image/*"/>
-        <input class="w3-btn w3-blue-grey" name="sub" type="submit" value="Upload">
-        <input class="w3-btn w3-blue-grey" name="sub" type="submit" value="Test">
-    </form>
-
-    <br>
-    <footer class="w3-container w3-blue">
-      <h5></h5>
-    </footer>
-    
-    </div>
-
-    <div class="w3-card-4 w3-margin">
-
-        <header class="w3-container w3-blue">
-          <h1>Test Report</h1>
-        </header>
-        
-        <div class="w3-container">
-          <p>{{ result }}
-        </p>
+            <div id="resultSection" style="display: none;">
+                <div class="card mt-4 shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h3 class="h5 mb-0">Image Analysis Report</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <h2 id="predictionText" class="display-6"></h2>
+                        <div class="mt-4">
+                            <p class="text-muted">Analysis based on pre-trained CNN model</p>
+                            <img id="resultImage" src="" class="img-fluid rounded shadow-sm" style="max-width: 200px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <footer class="w3-container w3-blue">
-          <h5></h5>
-        </footer>
     </div>
+</div>
 
-    {% endblock %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('imageForm');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const resultSection = document.getElementById('resultSection');
+    const predictionText = document.getElementById('predictionText');
+    const resultImage = document.getElementById('resultImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const photoInput = document.getElementById('photo');
+
+    // Image Preview
+    photoInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    uploadBtn.addEventListener('click', async () => {
+        const fileInput = document.getElementById('photo');
+        if (!fileInput.files[0]) {
+            alert('Please select a photo first');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('photo', fileInput.files[0]);
+
+        uploadBtn.disabled = true;
+        uploadBtn.innerText = 'Analyzing...';
+
+        try {
+            const response = await fetch('/api/predict/image', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.error || 'Server error');
+            }
+
+            const result = await response.json();
+
+            predictionText.innerText = result.prediction;
+            predictionText.className = 'display-6 ' + (result.prediction.includes('Abnormal') ? 'text-danger' : 'text-success');
+            resultImage.src = result.image_url;
+
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+
+        } catch (error) {
+            alert('Error: ' + error.message);
+        } finally {
+            uploadBtn.disabled = false;
+            uploadBtn.innerText = 'Upload & Predict';
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-header bg-teal text-white d-flex justify-content-between align-items-center" style="background-color: #008080;">
+                    <h3 class="h5 mb-0">My Diagnostic Reports</h3>
+                    <a href="{{ url_for('home') }}" class="btn btn-sm btn-light">Back to Home</a>
+                </div>
+                <div class="card-body p-4">
+                    {% if reports %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Prediction</th>
+                                    <th>Probability</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for report in reports %}
+                                <tr>
+                                    <td>{{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>{{ report.type.capitalize() }}</td>
+                                    <td>
+                                        <span class="badge {% if 'Normal' in report.prediction %}bg-success{% else %}bg-danger{% endif %}">
+                                            {{ report.prediction }}
+                                        </span>
+                                    </td>
+                                    <td>{{ report.probability if report.probability else 'N/A' }}%</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary" onclick="alert('Details: ' + `{{ report.data }}`)">View Details</button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <p class="text-muted">No reports found. Start a diagnosis to see your results here.</p>
+                        <a href="{{ url_for('input_page') }}" class="btn btn-primary" style="background-color: #008080; border-color: #008080;">New Clinical Test</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
